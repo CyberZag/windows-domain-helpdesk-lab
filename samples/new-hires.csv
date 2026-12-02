@@ -1,0 +1,11 @@
+SamAccountName,GivenName,Surname,Department,Title,UserPrincipalName
+a.okonkwo,Amira,Okonkwo,Helpdesk,Service Desk Analyst,a.okonkwo@corp.contoso.local
+b.singh,Baljit,Singh,Finance,Accounts Payable Clerk,b.singh@corp.contoso.local
+c.nguyen,Cam,Nguyen,Staff,Reception,c.nguyen@corp.contoso.local
+d.rossi,Dante,Rossi,Helpdesk,Desktop Support,d.rossi@corp.contoso.local
+e.berg,Elise,Berg,Finance,Payroll Clerk,e.berg@corp.contoso.local
+f.haddad,Farid,Haddad,Staff,Office Coordinator,f.haddad@corp.contoso.local
+g.nowak,Greta,Nowak,Helpdesk,Service Desk Analyst,g.nowak@corp.contoso.local
+h.diallo,Hassan,Diallo,Finance,Billing Clerk,h.diallo@corp.contoso.local
+i.petrova,Irina,Petrova,Staff,Facilities Assistant,i.petrova@corp.contoso.local
+j.murphy,Jordan,Murphy,Helpdesk,Desktop Support,j.murphy@corp.contoso.local
