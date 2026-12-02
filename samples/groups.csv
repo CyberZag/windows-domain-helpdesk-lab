@@ -1,0 +1,12 @@
+Name,GroupScope,GroupCategory,Path,MemberOf
+Res-Share-Company-Modify,DomainLocal,Security,"OU=Resources,OU=Groups,OU=Corp,DC=corp,DC=contoso,DC=local",
+Res-Share-Company-Read,DomainLocal,Security,"OU=Resources,OU=Groups,OU=Corp,DC=corp,DC=contoso,DC=local",
+Res-Print-LabPrinter-Print,DomainLocal,Security,"OU=Resources,OU=Groups,OU=Corp,DC=corp,DC=contoso,DC=local",
+Res-App-Finance-User,DomainLocal,Security,"OU=Resources,OU=Groups,OU=Corp,DC=corp,DC=contoso,DC=local",
+Role-Helpdesk,Global,Security,"OU=Roles,OU=Groups,OU=Corp,DC=corp,DC=contoso,DC=local",Res-Share-Company-Modify;Res-Print-LabPrinter-Print
+Role-Finance,Global,Security,"OU=Roles,OU=Groups,OU=Corp,DC=corp,DC=contoso,DC=local",Res-Share-Company-Read;Res-App-Finance-User
+Role-Staff,Global,Security,"OU=Roles,OU=Groups,OU=Corp,DC=corp,DC=contoso,DC=local",Res-Share-Company-Read
+Role-Tier0-Admins,Global,Security,"OU=Groups,OU=Tier0,OU=Admin,OU=Corp,DC=corp,DC=contoso,DC=local",
+Role-Tier1-Admins,Global,Security,"OU=Groups,OU=Tier1,OU=Admin,OU=Corp,DC=corp,DC=contoso,DC=local",
+Role-Tier2-Admins,Global,Security,"OU=Groups,OU=Tier2,OU=Admin,OU=Corp,DC=corp,DC=contoso,DC=local",
+Role-ServiceDesk,Global,Security,"OU=Groups,OU=Tier2,OU=Admin,OU=Corp,DC=corp,DC=contoso,DC=local",Role-Tier2-Admins

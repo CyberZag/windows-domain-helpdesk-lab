@@ -1,0 +1,7 @@
+# Local run output. Reports can contain account names from the lab.
+# They must not be committed until you have read them and confirmed
+# they contain no password.
+reports/
+TestResults/
+*.log
+*.xml
