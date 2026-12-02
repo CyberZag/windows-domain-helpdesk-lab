@@ -41,6 +41,9 @@ Describe 'Lab input checks' {
         Test-LabDistinguishedName -DistinguishedName 'OU=Staff,DC=corp,DC=contoso,DC=local' | Should -BeTrue
         Test-LabDistinguishedName -DistinguishedName 'OU=Disabled, DC=corp, DC=contoso, DC=local' | Should -BeTrue
         Test-LabDistinguishedName -DistinguishedName 'Staff' | Should -BeFalse
+        Test-LabContainerDn -DistinguishedName 'DC=corp,DC=contoso,DC=local' | Should -BeTrue
+        Test-LabContainerDn -DistinguishedName 'OU=Users,OU=TOR,OU=Sites,OU=Corp,DC=corp,DC=contoso,DC=local' | Should -BeTrue
+        Test-LabContainerDn -DistinguishedName 'Staff' | Should -BeFalse
     }
 
     It 'reads the parent OU and compares distinguished names loosely' {
@@ -52,12 +55,11 @@ Describe 'Lab input checks' {
     It 'maps departments to the lab security groups' {
         $staff = Get-LabDepartmentGroup -Department 'Staff'
         $staff.Count | Should -Be 1
-        $staff[0] | Should -Be 'Everyone-Share'
+        $staff[0] | Should -Be 'Role-Staff'
 
         $helpdesk = Get-LabDepartmentGroup -Department 'helpdesk'
-        $helpdesk.Count | Should -Be 2
-        $helpdesk[0] | Should -Be 'Helpdesk'
-        $helpdesk[1] | Should -Be 'Everyone-Share'
+        $helpdesk.Count | Should -Be 1
+        $helpdesk[0] | Should -Be 'Role-Helpdesk'
 
         Get-LabDepartmentGroup -Department 'Sales' | Should -BeNullOrEmpty
         Get-LabDepartmentGroup -Department '' | Should -BeNullOrEmpty
@@ -79,7 +81,7 @@ Describe 'Lab input checks' {
         }
         $checked = Test-LabNewHireRow -Row $row
         $checked.IsValid | Should -BeTrue
-        @($checked.Groups) | Should -Be @('Helpdesk', 'Everyone-Share')
+        @($checked.Groups) | Should -Be @('Role-Helpdesk')
 
         $row.Department = 'Sales'
         $bad = Test-LabNewHireRow -Row $row

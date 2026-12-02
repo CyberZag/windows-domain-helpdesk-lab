@@ -246,6 +246,25 @@ function Test-LabRequestNote {
     return ($RequestNote.Trim().Length -le 200)
 }
 
+function Test-LabContainerDn {
+    [CmdletBinding()]
+    param(
+        [string] $DistinguishedName
+    )
+
+    if ([string]::IsNullOrWhiteSpace($DistinguishedName)) {
+        return $false
+    }
+    $text = $DistinguishedName.Trim()
+    if ($text -notmatch 'DC=') {
+        return $false
+    }
+    if ($text -match '^(DC=[^,=]+)(,\s*DC=[^,=]+)+$') {
+        return $true
+    }
+    return (Test-LabDistinguishedName -DistinguishedName $text)
+}
+
 function Test-LabDistinguishedName {
     [CmdletBinding()]
     param(
@@ -308,9 +327,9 @@ function Get-LabDefaultDepartmentGroupMap {
     param()
 
     return @{
-        Helpdesk = @('Helpdesk', 'Everyone-Share')
-        Finance  = @('Finance', 'Everyone-Share')
-        Staff    = @('Everyone-Share')
+        Helpdesk = @('Role-Helpdesk')
+        Finance  = @('Role-Finance')
+        Staff    = @('Role-Staff')
     }
 }
 
@@ -489,6 +508,7 @@ Export-ModuleMember -Function @(
     'Test-LabPersonName'
     'Test-LabTitle'
     'Test-LabRequestNote'
+    'Test-LabContainerDn'
     'Test-LabDistinguishedName'
     'Get-LabParentDistinguishedName'
     'Test-LabSameDistinguishedName'

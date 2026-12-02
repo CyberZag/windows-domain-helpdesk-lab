@@ -53,9 +53,9 @@ Describe 'New-LabUser' {
         }
         Should -Invoke -CommandName New-ADUser -Times 1 -ParameterFilter { $SamAccountName -eq 'a.okonkwo' }
         Should -Invoke -CommandName Set-ADUser -Times 2 -ParameterFilter { $ChangePasswordAtLogon -eq $true }
-        Should -Invoke -CommandName Add-ADGroupMember -Times 1 -ParameterFilter { $Identity -eq 'Helpdesk' -and $Members -eq 'a.okonkwo' }
-        Should -Invoke -CommandName Add-ADGroupMember -Times 1 -ParameterFilter { $Identity -eq 'Finance' -and $Members -eq 'b.singh' }
-        Should -Invoke -CommandName Add-ADGroupMember -Times 2 -ParameterFilter { $Identity -eq 'Everyone-Share' }
+        Should -Invoke -CommandName Add-ADGroupMember -Times 1 -ParameterFilter { $Identity -eq 'Role-Helpdesk' -and $Members -eq 'a.okonkwo' }
+        Should -Invoke -CommandName Add-ADGroupMember -Times 1 -ParameterFilter { $Identity -eq 'Role-Finance' -and $Members -eq 'b.singh' }
+        Should -Invoke -CommandName Add-ADGroupMember -Times 0 -ParameterFilter { $Identity -eq 'Everyone-Share' }
         Should -Invoke -CommandName Read-Host -Times 0
 
         $report = Get-LabReport -Directory $script:TestDir
@@ -194,7 +194,8 @@ Describe 'New-LabUser' {
 
     It 'does not create anyone when a department group is missing' {
         Mock -CommandName Get-ADGroup -MockWith {
-            if ($Identity -eq 'Finance') {
+            param($Identity)
+            if ($Identity -eq 'Role-Finance') {
                 return $null
             }
             return [pscustomobject]@{

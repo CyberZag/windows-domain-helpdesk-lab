@@ -141,6 +141,7 @@ function Get-LabReport {
 }
 
 function Install-TestActiveDirectoryStub {
+    [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSAvoidUsingUsernameAndPasswordParams', '', Justification = 'Nested test doubles copy Active Directory parameter names.')]
     [CmdletBinding()]
     param()
 
@@ -155,9 +156,13 @@ function Install-TestActiveDirectoryStub {
     function global:Get-ADGroup {
         [CmdletBinding()]
         param(
-            [string] $Identity
+            [string] $Identity,
+            [string] $Filter,
+            [string] $SearchBase
         )
         Write-Verbose $Identity
+        Write-Verbose $Filter
+        Write-Verbose $SearchBase
     }
 
     function global:Get-ADUser {
@@ -165,10 +170,12 @@ function Install-TestActiveDirectoryStub {
         param(
             [string] $Identity,
             [string] $Filter,
-            [string[]] $Properties
+            [string[]] $Properties,
+            [string] $SearchBase
         )
         Write-Verbose $Identity
         Write-Verbose $Filter
+        Write-Verbose $SearchBase
         if ($null -ne $Properties) {
             Write-Verbose ($Properties -join ',')
         }
@@ -212,10 +219,14 @@ function Install-TestActiveDirectoryStub {
         param(
             [Parameter(Mandatory = $true)]
             [string] $Identity,
-            [bool] $ChangePasswordAtLogon
+            [bool] $ChangePasswordAtLogon,
+            [string] $HomeDirectory,
+            [string] $HomeDrive
         )
         if ($PSCmdlet.ShouldProcess($Identity, 'stub')) {
             Write-Verbose ([string] $ChangePasswordAtLogon)
+            Write-Verbose $HomeDirectory
+            Write-Verbose $HomeDrive
         }
     }
 
@@ -307,11 +318,126 @@ function Install-TestActiveDirectoryStub {
         [CmdletBinding()]
         param(
             [switch] $LockedOut,
+            [switch] $AccountInactive,
+            [timespan] $TimeSpan,
             [switch] $UsersOnly,
+            [switch] $ComputersOnly,
             [string] $SearchBase
         )
         Write-Verbose ([string] $LockedOut)
+        Write-Verbose ([string] $AccountInactive)
+        Write-Verbose ([string] $TimeSpan)
         Write-Verbose ([string] $UsersOnly)
+        Write-Verbose ([string] $ComputersOnly)
         Write-Verbose $SearchBase
+    }
+
+    function global:New-ADOrganizationalUnit {
+        [CmdletBinding(SupportsShouldProcess = $true, ConfirmImpact = 'Medium')]
+        param(
+            [Parameter(Mandatory = $true)]
+            [string] $Name,
+            [Parameter(Mandatory = $true)]
+            [string] $Path,
+            [bool] $ProtectedFromAccidentalDeletion
+        )
+        if ($PSCmdlet.ShouldProcess($Name, 'stub')) {
+            Write-Verbose $Path
+            Write-Verbose ([string] $ProtectedFromAccidentalDeletion)
+        }
+    }
+
+    function global:New-ADGroup {
+        [CmdletBinding(SupportsShouldProcess = $true, ConfirmImpact = 'Medium')]
+        param(
+            [Parameter(Mandatory = $true)]
+            [string] $Name,
+            [string] $SamAccountName,
+            [string] $GroupScope,
+            [string] $GroupCategory,
+            [string] $Path,
+            [string] $Description
+        )
+        if ($PSCmdlet.ShouldProcess($Name, 'stub')) {
+            Write-Verbose $SamAccountName
+            Write-Verbose $GroupScope
+            Write-Verbose $GroupCategory
+            Write-Verbose $Path
+            Write-Verbose $Description
+        }
+    }
+
+    function global:Get-ADGroupMember {
+        [CmdletBinding()]
+        param(
+            [Parameter(Mandatory = $true)]
+            [string] $Identity,
+            [switch] $Recursive
+        )
+        Write-Verbose $Identity
+        Write-Verbose ([string] $Recursive)
+    }
+
+    function global:Get-GPO {
+        [CmdletBinding()]
+        param(
+            [string] $Name,
+            [switch] $All
+        )
+        Write-Verbose $Name
+        Write-Verbose ([string] $All)
+    }
+
+    function global:Backup-GPO {
+        [CmdletBinding(SupportsShouldProcess = $true, ConfirmImpact = 'Medium')]
+        param(
+            [string] $Name,
+            [switch] $All,
+            [Parameter(Mandatory = $true)]
+            [string] $Path
+        )
+        if ($PSCmdlet.ShouldProcess($Path, 'stub')) {
+            Write-Verbose $Name
+            Write-Verbose ([string] $All)
+        }
+    }
+
+    function global:Add-KdsRootKey {
+        [CmdletBinding(SupportsShouldProcess = $true, ConfirmImpact = 'Medium')]
+        param(
+            [Parameter(Mandatory = $true)]
+            [datetime] $EffectiveTime
+        )
+        if ($PSCmdlet.ShouldProcess($EffectiveTime.ToString('s'), 'stub')) {
+            Write-Verbose ($EffectiveTime.ToString('s'))
+        }
+    }
+
+    function global:New-ADServiceAccount {
+        [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSAvoidUsingPlainTextForPassword', '', Justification = 'Test double for the gMSA cmdlet. The value is a computer or group name.')]
+        [CmdletBinding(SupportsShouldProcess = $true, ConfirmImpact = 'Medium')]
+        param(
+            [Parameter(Mandatory = $true)]
+            [string] $Name,
+            [string] $DNSHostName,
+            [string[]] $PrincipalsAllowedToRetrieveManagedPassword,
+            [string] $Path
+        )
+        if ($PSCmdlet.ShouldProcess($Name, 'stub')) {
+            Write-Verbose $DNSHostName
+            Write-Verbose ($PrincipalsAllowedToRetrieveManagedPassword -join ',')
+            Write-Verbose $Path
+        }
+    }
+
+    function global:dsacls {
+        [CmdletBinding()]
+        param(
+            [Parameter(ValueFromRemainingArguments = $true)]
+            [string[]] $Argument
+        )
+        if ($null -ne $Argument) {
+            Write-Verbose ($Argument -join ' ')
+        }
     }
 }

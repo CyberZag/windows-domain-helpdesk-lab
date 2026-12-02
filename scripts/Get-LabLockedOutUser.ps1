@@ -15,7 +15,7 @@
 
 .PARAMETER SearchBase
     Optional distinguished name to limit the search, for example
-    OU=Staff,DC=corp,DC=contoso,DC=local. When omitted, the whole domain is searched.
+    OU=Users,OU=TOR,OU=Sites,OU=Corp,DC=corp,DC=contoso,DC=local. When omitted, the whole domain is searched.
 
 .EXAMPLE
     .\Get-LabLockedOutUser.ps1
@@ -23,9 +23,9 @@
     Lists locked users in the lab domain and writes a report.
 
 .EXAMPLE
-    .\Get-LabLockedOutUser.ps1 -SearchBase 'OU=Staff,DC=corp,DC=contoso,DC=local'
+    .\Get-LabLockedOutUser.ps1 -SearchBase 'OU=Users,OU=TOR,OU=Sites,OU=Corp,DC=corp,DC=contoso,DC=local'
 
-    Lists locked users under OU=Staff only.
+    Lists locked users under the TOR user OU only.
 
 .NOTES
     Lab, not production. Fictional domain corp.contoso.local.

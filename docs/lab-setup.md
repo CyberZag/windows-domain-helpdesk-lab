@@ -1,12 +1,12 @@
-# Build the lab
+# Lab platform
 
-This is the procedure. It is not a record of a build that has already been done. Nothing below has been run on a virtual machine yet. When a step says to write down what you saw, leave it blank until you see it. Do not paste sample output from the internet.
+Lab, not production. Fictional domain `corp.contoso.local`. Fictional users only. No passwords, home addresses, or real tenant names in this repo.
 
-Lab, not production. Fictional domain `corp.contoso.local`. Fictional users only. No real passwords, home IP addresses, or company tenant names in this repo.
+This is how the two virtual machines are built. The directory, Group Policy, lifecycle, and hardening are in the other docs. Evidence blocks are for screenshots and command output I capture myself, with the date visible. Files go under [docs/screenshots/](screenshots/README.md).
 
-Take every screenshot yourself, with the date visible, and save it under [docs/screenshots/](screenshots/README.md).
+An AI coding assistant drafted this procedure.
 
-## What you are building
+## What the platform is
 
 Two virtual machines on an isolated virtual network:
 
@@ -20,7 +20,7 @@ Two virtual machines on an isolated virtual network:
                                                         +----------------------+
 ```
 
-The server is the only domain controller. The client is a normal workstation you will use to test sign-in, the mapped drive, and Group Policy.
+`dc01` is the domain controller. The client is the workstation I use for sign-in, the mapped drive, and Group Policy.
 
 ## Rules for this lab
 
@@ -78,9 +78,15 @@ Client:
 - Network: the same isolated switch
 - Install Windows 11 Enterprise evaluation
 
-Write down the product names and build numbers from System settings after each install. That is the tools-and-versions list for the README.
+Edition and build from System settings:
 
-Suggested screenshot, after the server install: `docs/screenshots/01-server-system.png`
+### Evidence
+
+```text
+[output]
+```
+
+Screenshot: `docs/screenshots/01-server-system.png`
 
 ## 2. Give the server a static address
 
@@ -91,7 +97,13 @@ On dc01, set:
 - No default gateway
 - Preferred DNS 127.0.0.1 for the promotion
 
-After the domain is promoted, set preferred DNS to 172.16.10.10 and alternate DNS to 127.0.0.1. Write down the before and after from `ipconfig /all`. Do not copy an `ipconfig` from this file. There is not one here.
+After the domain is promoted, set preferred DNS to 172.16.10.10 and alternate DNS to 127.0.0.1.
+
+### Evidence
+
+```text
+[output]
+```
 
 ## 3. Install AD DS and DNS, and promote a new forest
 
@@ -117,10 +129,13 @@ Get-ADDomain
 
 `dcdiag` will print a list of tests. Some warnings are normal on a brand-new single domain controller. Read them. If something fails, that failure belongs in "What broke and how I fixed it" in the README, with the date. Do not type a passing summary here in advance.
 
-Suggested screenshots:
+### Evidence
 
-- `docs/screenshots/02-server-manager-adds.png` (Server Manager showing AD DS)
-- `docs/screenshots/03-dcdiag.png` (the summary you actually got, date visible)
+```text
+[output]
+```
+
+Screenshots: `docs/screenshots/02-server-manager-adds.png`, `docs/screenshots/03-dcdiag.png`
 
 The Active Directory PowerShell module is installed with the role. If a script says the module is missing, run:
 
@@ -145,13 +160,25 @@ Create a scope:
 
 Activate the scope. Restart the DHCP service if the scope does not look active.
 
-Suggested screenshot: `docs/screenshots/04-dhcp-scope.png`
+### Evidence
 
-The client's lease is checked in the next step. Do not invent a lease time or a leased address.
+```text
+[output]
+```
+
+Screenshot: `docs/screenshots/04-dhcp-scope.png`
+
+The client lease is recorded in the evidence block on the join step.
 
 ## 5. Join the Windows 11 client
 
-On the client, set the adapter to obtain an address and DNS automatically. Run `ipconfig /all`. You want a 172.16.10.x address, DHCP server 172.16.10.10, and DNS 172.16.10.10. Write down the address you actually got.
+On the client, set the adapter to obtain an address and DNS automatically. Run `ipconfig /all`. I expect a 172.16.10.x address, DHCP server 172.16.10.10, and DNS 172.16.10.10.
+
+### Evidence
+
+```text
+[output]
+```
 
 If the client does not get an address, stop and use ticket 07 after you have looked. Do not skip ahead by typing a static address that matches the server.
 
@@ -162,186 +189,103 @@ Join the domain:
 - Use `CORP\Administrator` for the join
 - Restart
 
-Suggested screenshots:
+Screenshots: `docs/screenshots/05-client-ipconfig.png`, `docs/screenshots/06-client-domain-join.png`
 
-- `docs/screenshots/05-client-ipconfig.png`
-- `docs/screenshots/06-client-domain-join.png` (System page showing the domain)
+Sign in once as `CORP\Administrator` to confirm the join. Standard users come from the new-hire script after the directory exists.
 
-Sign in once as `CORP\Administrator` to confirm the join, then you will have normal users to sign in with.
+## 6. Directory, policy, and the rest of the lab
 
-## 6. OUs, groups, and the starter users
+The OU tree, AGDLP groups, account names, and help-desk delegation are in [directory-design.md](directory-design.md). I build them with:
 
-Create this structure. OU=Disabled and OU=Groups are extra to the three OUs in the project notes. The leaver script needs a Disabled OU. Groups are easier to find in their own OU.
+```powershell
+.\scripts\New-LabDirectory.ps1 -OuCsvPath .\samples\ous.csv -GroupCsvPath .\samples\groups.csv -WhatIf
+.\scripts\New-LabDirectory.ps1 -OuCsvPath .\samples\ous.csv -GroupCsvPath .\samples\groups.csv
+```
+
+New computers join into the workstation OU for the site:
 
 ```text
-corp.contoso.local
-  OU=Staff
-  OU=Admins
-  OU=Computers
-  OU=Disabled
-  OU=Groups
+redircmp "OU=Workstations,OU=Computers,OU=TOR,OU=Sites,OU=Corp,DC=corp,DC=contoso,DC=local"
 ```
 
-Commands to run on dc01, after you have read them:
+Move the client that joined before `redircmp` ran:
 
 ```powershell
-Import-Module ActiveDirectory
-New-ADOrganizationalUnit -Name "Staff" -Path "DC=corp,DC=contoso,DC=local"
-New-ADOrganizationalUnit -Name "Admins" -Path "DC=corp,DC=contoso,DC=local"
-New-ADOrganizationalUnit -Name "Computers" -Path "DC=corp,DC=contoso,DC=local"
-New-ADOrganizationalUnit -Name "Disabled" -Path "DC=corp,DC=contoso,DC=local"
-New-ADOrganizationalUnit -Name "Groups" -Path "DC=corp,DC=contoso,DC=local"
-
-New-ADGroup -Name "Helpdesk" -SamAccountName "Helpdesk" -GroupScope Global -GroupCategory Security -Path "OU=Groups,DC=corp,DC=contoso,DC=local"
-New-ADGroup -Name "Finance" -SamAccountName "Finance" -GroupScope Global -GroupCategory Security -Path "OU=Groups,DC=corp,DC=contoso,DC=local"
-New-ADGroup -Name "Everyone-Share" -SamAccountName "Everyone-Share" -GroupScope Global -GroupCategory Security -Path "OU=Groups,DC=corp,DC=contoso,DC=local"
-
-redircmp "OU=Computers,DC=corp,DC=contoso,DC=local"
+Get-ADComputer -Identity client01 | Move-ADObject -TargetPath "OU=Workstations,OU=Computers,OU=TOR,OU=Sites,OU=Corp,DC=corp,DC=contoso,DC=local" -Confirm:$false
 ```
 
-`redircmp` sends new computer accounts to OU=Computers. The client you already joined is still in the default Computers container. Move it once:
+Use the computer name from the join if it is not `client01`. The naming standard for a new workstation is `TOR-WS001`.
 
-```powershell
-Get-ADComputer -Identity client01 | Move-ADObject -TargetPath "OU=Computers,DC=corp,DC=contoso,DC=local" -Confirm:$false
-```
+New hires, the home drive, movers, leavers, resets, and unlocks are in [lifecycle.md](lifecycle.md). Group Policy, LAPS, and the admin password PSO are in [group-policy.md](group-policy.md). Hardening is in [ad-hardening.md](ad-hardening.md).
 
-If the computer name is not client01, use the name you set.
+The company share is `C:\Shares\Company`, shared as `Company` (`\\dc01\Company`). NTFS follows the resource groups, not individual users.
 
-Create one lab admin by hand in OU=Admins, for example `lab.admin`, and add it to Domain Admins. Choose the password at the prompt. Do not put that password in the repo. Day-to-day lab work can use this account. The new-hire CSV does not include it, because that CSV is for OU=Staff.
-
-Copy this repo onto dc01. In a process where script execution is allowed, from the repo root:
-
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.\scripts\New-LabUser.ps1 -CsvPath .\samples\new-hires.csv -TargetOU "OU=Staff,DC=corp,DC=contoso,DC=local" -WhatIf
-```
-
-Read the WhatIf lines and the CSV report under reports/. If they look right, run the same command without `-WhatIf`. The script asks for one temporary password and does not save it. Every new account must change that password at next logon.
-
-Department groups, unless you pass a different map:
-
-| Department | Groups added |
-| --- | --- |
-| Helpdesk | Helpdesk, Everyone-Share |
-| Finance | Finance, Everyone-Share |
-| Staff | Everyone-Share |
-
-The ten people in samples/new-hires.csv are fictional. Check one of them:
-
-```powershell
-Get-ADUser -Identity a.okonkwo -Properties Department, MemberOf, PasswordLastSet, Enabled
-```
-
-Write down what that command printed.
-
-Suggested screenshot: `docs/screenshots/07-new-user.png`
-
-## 7. File share and NTFS
-
-Create `C:\Shares\Company` and share it as `Company`. The UNC path is `\\dc01\Company`.
-
-Set this design. It is the design to apply, not a result. In File Explorer, right-click `C:\Shares\Company`, open Properties, then Sharing, Advanced Sharing, Permissions for the share. Use the Security tab for NTFS. After the accounts exist, open Advanced, Effective Access, and pick one Helpdesk user and one Finance user.
-
-| Group | Share permission | NTFS permission |
+| Resource group | Share | NTFS |
 | --- | --- | --- |
 | Domain Admins | Full | Full control |
-| Helpdesk | Change | Modify |
-| Finance | Change | Read and execute |
-| Everyone-Share | Change | Read and execute |
-| SYSTEM | not on the share | Full control (leave it) |
+| `Res-Share-Company-Modify` | Change | Modify |
+| `Res-Share-Company-Read` | Change | Read and execute |
+| SYSTEM | not on the share | Full control |
 
-Share permissions are loose enough that NTFS makes the real decision. Helpdesk should be able to create a file. Finance should be able to open the share and should not be able to create a file. That allowed case and that denied case are ticket 05. Screenshot the Effective Access tab for each, after you have clicked it.
+`Role-Helpdesk` is a member of the Modify group. `Role-Finance` and `Role-Staff` are members of the Read group. Effective Access for one user from each side is ticket 05.
 
-If inheritance on the folder fights you, that is a real break. Write it in the README after you fix it. Do not describe a fix you have not done.
+### Evidence
 
-Suggested screenshot: `docs/screenshots/08-effective-access.png`
+```text
+[output]
+```
 
-## 8. Group Policy
+Screenshot: `docs/screenshots/08-effective-access.png`
 
-Create and link these. Password policy has to live on the domain, not on an OU. A password policy linked only to OU=Staff does not replace the domain policy.
-
-### Password and lockout (Default Domain Policy)
-
-Computer Configuration, Policies, Windows Settings, Security Settings, Account Policies.
-
-Set:
-
-- Minimum password length: 8
-- Password must meet complexity requirements: Enabled
-- Account lockout threshold: 5 invalid attempts
-- Account lockout duration: 15 minutes
-- Reset account lockout counter after: 15 minutes
-
-Eight characters matches the minimum the help-desk scripts accept. A workplace would often want a longer password. This is a lab.
-
-### Mapped drive (new GPO, linked to OU=Staff)
-
-Name: Staff Drive Map
-
-User Configuration, Preferences, Windows Settings, Drive Maps:
-
-- Action: Update
-- Location: `\\dc01\Company`
-- Drive letter: S:
-- Reconnect: Yes
-
-### Screen saver lock (new GPO, linked to OU=Staff)
-
-Name: Staff Desktop Lock
-
-User Configuration, Policies, Administrative Templates, Control Panel, Personalization:
-
-- Enable screen saver: Enabled
-- Password protect the screen saver: Enabled
-- Screen saver timeout: 600 seconds
-
-### Hide Control Panel (new GPO, linked to OU=Staff)
-
-Name: Staff Hide Control Panel
-
-User Configuration, Policies, Administrative Templates, Control Panel:
-
-- Prohibit access to Control Panel and PC settings: Enabled
-
-On the client, as a Staff or Helpdesk user (not as a local administrator who is exempt from user policy in some cases):
+On the client, after policy:
 
 ```text
 gpupdate /force
 gpresult /r
 ```
 
-Write down which GPOs applied. Ticket 06 is the practice fault where you deny Apply Group Policy for one user and compare `gpresult /r` before and after you remove the deny.
+### Evidence
 
-Suggested screenshot: `docs/screenshots/09-gpresult.png`
+```text
+[output]
+```
 
-## 9. Practice the ten tickets
+Screenshot: `docs/screenshots/09-gpresult.png`
 
-Use the templates in [docs/tickets/](tickets/README.md). The faults for DHCP, DNS, a duplicate address, and a missing GPO are ones you cause on purpose, then undo. Put the client back to DHCP and back to DNS 172.16.10.10 when you are done. Do not leave the lab broken and call that the finished state.
+Tickets are in [docs/tickets/](tickets/README.md). DHCP, DNS, and duplicate-address faults get put back before I leave the lab: client on DHCP, DNS pointed at `dc01`.
 
-Printer mapping (ticket 10) is optional. Share Microsoft Print to PDF as `LabPrinter` if you want a target. If you skip it, leave that ticket blank.
+## Snapshots
 
-## 10. Snapshot
+Hypervisor snapshot name and date for `dc01` and the client:
 
-When the domain, the client join, the users, the share, and the policies work, snapshot both virtual machines in the hypervisor. Write the snapshot name and the date in the README under Snapshots. Until you do that, the README says the snapshots have not been taken.
+```text
+[snapshot]
+```
 
-## Copying the scripts onto the server
+## Scripts on the server
 
-The tests in this repo do not need a domain. They mock the Active Directory commands. The scripts themselves do nothing useful until they run on dc01 or on a domain-joined PC with RSAT.
+Pester does not need a domain. The scripts do. I copy this repo to `dc01` and run them there. `reports/` is gitignored. I read a report before I paste it into a ticket, and I confirm the temporary password is not in it.
 
-Copy the repo to the server. `reports/` is gitignored. A run creates that folder next to the scripts. Read the CSV report. Confirm the temporary password is not in it. Then, if you want a copy in your notes, paste the rows you need into the ticket. Do not commit the reports folder.
+## Screenshot files
 
-## Screenshot checklist
+| File | What it is |
+| --- | --- |
+| `docs/screenshots/01-server-system.png` | Server edition and build |
+| `docs/screenshots/02-server-manager-adds.png` | AD DS installed |
+| `docs/screenshots/03-dcdiag.png` | `dcdiag` summary |
+| `docs/screenshots/04-dhcp-scope.png` | DHCP scope |
+| `docs/screenshots/05-client-ipconfig.png` | Client `ipconfig /all` |
+| `docs/screenshots/06-client-domain-join.png` | Client domain |
+| `docs/screenshots/07-new-user.png` | A new user and their role group |
+| `docs/screenshots/08-effective-access.png` | Share Effective Access |
+| `docs/screenshots/09-gpresult.png` | `gpresult` |
+| `docs/screenshots/delegation-users-ou.png` | Help-desk ACL |
+| `docs/screenshots/event-4740.png` | Lockout event |
+| `docs/screenshots/laps-policy.png` | LAPS GPO |
+| `docs/screenshots/audit-policy.png` | Audit policy |
 
-Leave these unchecked until the file exists and you took the shot.
+### Evidence
 
-- [ ] 01-server-system.png
-- [ ] 02-server-manager-adds.png
-- [ ] 03-dcdiag.png
-- [ ] 04-dhcp-scope.png
-- [ ] 05-client-ipconfig.png
-- [ ] 06-client-domain-join.png
-- [ ] 07-new-user.png
-- [ ] 08-effective-access.png
-- [ ] 09-gpresult.png
-
-Add more if a ticket needs one. Keep the date visible.
+```text
+[output]
+```

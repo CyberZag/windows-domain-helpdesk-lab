@@ -1,11 +1,8 @@
-# Ticket 10 - Printer mapping
-
-TEMPLATE. Fill this in after you practice a printer mapping in the lab.
-Do not invent results. Leave `[fill in after you do this]` until you have done that step.
+# Ticket 10 - Printer missing
 
 Lab, not production. Fictional domain corp.contoso.local.
 
-Practice, if you have time: share Microsoft Print to PDF from the domain controller as LabPrinter, or share another local printer under that name. Map \\\\dc01\\LabPrinter with a Group Policy Preference linked to OU=Staff. On the client, run gpupdate /force and write whether the printer appeared. If you did not build a printer, say that in What I checked and leave Fix and Verification as `[fill in after you do this]`. Do not guess.
+Printer \\dc01\LabPrinter, GPO Lab-Printer-TOR, linked to OU=Users,OU=TOR,OU=Sites,OU=Corp,DC=corp,DC=contoso,DC=local. gpresult /r and Get-Printer. Say whether the GPO applied and whether the share existed. Do not write that the printer appeared unless it did.
 
 ## Summary
 

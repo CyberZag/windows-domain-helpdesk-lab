@@ -1,8 +1,8 @@
-# Ticket templates
+# Tickets
 
-These ten files are blank practice tickets. They are not records of work that has been done.
+Lab, not production. Fictional domain `corp.contoso.local`.
 
-Use the same headings every time:
+Same headings on every ticket:
 
 - Summary
 - User
@@ -13,21 +13,25 @@ Use the same headings every time:
 - Verification
 - Time
 
-Fill a field only after you have done that step in the lab. If you have not done it, leave the line `[fill in after you do this]`. Do not type a result you did not see. Do not paste a screenshot you did not take.
+`[output]` is where I paste what I saw. I do not type a password in a ticket. I do not paste a screenshot I did not take.
 
-Each template names a fictional lab user and a script or command to practice. That is the exercise, not the outcome.
-
-| File | Practice |
+| File | Work |
 | --- | --- |
 | [01-password-reset.md](01-password-reset.md) | Reset a password and require a change at next logon |
-| [02-locked-account.md](02-locked-account.md) | Find a locked account and unlock it |
-| [03-new-hire.md](03-new-hire.md) | Create a user from a CSV |
-| [04-leaver.md](04-leaver.md) | Disable a user, remove groups, move to the Disabled OU |
-| [05-share-permissions.md](05-share-permissions.md) | A user can or cannot open the share |
-| [06-gpo-not-applying.md](06-gpo-not-applying.md) | A Group Policy does not apply |
-| [07-dhcp-no-lease.md](07-dhcp-no-lease.md) | A client does not get an IP address |
-| [08-dns-not-resolving.md](08-dns-not-resolving.md) | A DNS name does not resolve |
-| [09-duplicate-ip.md](09-duplicate-ip.md) | Two machines use the same IP address |
-| [10-printer-mapping.md](10-printer-mapping.md) | A mapped printer does not appear |
-
-A ticket queue such as osTicket or GLPI is optional. These files are enough for the lab.
+| [02-locked-account.md](02-locked-account.md) | Unlock after an identity check |
+| [03-new-hire.md](03-new-hire.md) | Joiner: user, role group, home drive, mailbox note |
+| [04-leaver.md](04-leaver.md) | Disable, remove groups, move to the Disabled OU |
+| [05-share-permissions.md](05-share-permissions.md) | Share access through AGDLP resource groups |
+| [06-gpo-not-applying.md](06-gpo-not-applying.md) | A GPO is denied |
+| [07-dhcp-no-lease.md](07-dhcp-no-lease.md) | Client does not get an address |
+| [08-dns-not-resolving.md](08-dns-not-resolving.md) | A name does not resolve |
+| [09-duplicate-ip.md](09-duplicate-ip.md) | Two machines, one address |
+| [10-printer-mapping.md](10-printer-mapping.md) | Printer from Group Policy is missing |
+| [11-cannot-log-on.md](11-cannot-log-on.md) | User cannot sign in |
+| [12-trust-relationship.md](12-trust-relationship.md) | Workstation trust failure |
+| [13-mover.md](13-mover.md) | Department change: OU and role groups |
+| [14-lockout-source.md](14-lockout-source.md) | Event 4740 caller computer |
+| [15-password-expiry.md](15-password-expiry.md) | Password expired or about to |
+| [16-stale-account.md](16-stale-account.md) | User or computer with no recent logon |
+| [17-mapped-drive-missing.md](17-mapped-drive-missing.md) | S: is not there |
+| [18-delegation.md](18-delegation.md) | Help desk can reset on the user OU only |

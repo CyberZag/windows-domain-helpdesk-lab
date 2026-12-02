@@ -1,11 +1,8 @@
 # Ticket 04 - Leaver
 
-TEMPLATE. Fill this in after you practice offboarding in the lab.
-Do not invent results. Leave `[fill in after you do this]` until you have done that step.
-
 Lab, not production. Fictional domain corp.contoso.local.
 
-Practice: pick a fictional user you can afford to lose as a login, for example c.nguyen. Run scripts/Disable-LabLeaver.ps1 with -WhatIf and read which groups it would remove. Then run it for real. The Disabled OU must already exist. The script disables the account, removes groups other than Domain Users, and moves the account. It does not delete the account. Record the groups you actually saw removed.
+Disable, remove role groups, move to OU=Users,OU=Disabled,OU=TOR,OU=Sites,OU=Corp,DC=corp,DC=contoso,DC=local. scripts/Disable-LabLeaver.ps1. Domain Users stays. The account is not deleted. Name the groups the report says were removed.
 
 ## Summary
 

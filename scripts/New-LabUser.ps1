@@ -8,9 +8,9 @@
     accounts in one OU. You type a temporary password when the script asks.
     The password is not stored in this file, the log, or the CSV report.
     Each new account must change that password at the next logon.
-    The script adds security groups from the department. Helpdesk maps to
-    the Helpdesk and Everyone-Share groups, Finance maps to Finance and
-    Everyone-Share, and Staff maps to Everyone-Share.
+    The script adds the global role group for the department. Helpdesk maps
+    to Role-Helpdesk, Finance maps to Role-Finance, and Staff maps to Role-Staff.
+    Resource groups are not assigned here. AGDLP nesting is in samples/groups.csv.
     Accounts that already exist are left unchanged. If any row in the CSV
     is invalid, or a required group is missing, no account is created.
     -WhatIf reads Active Directory and writes a report. It does not create
@@ -22,7 +22,7 @@
 
 .PARAMETER TargetOU
     Distinguished name of the OU that will hold the new accounts.
-    Example: OU=Staff,DC=corp,DC=contoso,DC=local
+    Example: OU=Helpdesk,OU=Users,OU=TOR,OU=Sites,OU=Corp,DC=corp,DC=contoso,DC=local
 
 .PARAMETER DepartmentGroupMap
     Optional hashtable of department name to one or more group names.
@@ -40,20 +40,22 @@
     Each person must change it at the next logon.
 
 .PARAMETER MinimumPasswordLength
-    Minimum length of the temporary password. The default is 8, matching the
-    lab password policy in docs/lab-setup.md. Values below 8 are rejected.
+    Minimum length accepted by this script. The default is 8 so a short lab
+    secret is rejected before it reaches Active Directory. The domain password
+    policy for this lab is 14 characters, and the admin fine-grained policy is
+    16. Pass 14 or 16 on the domain controller so the script matches that policy.
 
 .PARAMETER UpnSuffix
     Domain suffix required on each UserPrincipalName. The default is the
     fictional lab domain corp.contoso.local.
 
 .EXAMPLE
-    .\New-LabUser.ps1 -CsvPath .\samples\new-hires.csv -TargetOU 'OU=Staff,DC=corp,DC=contoso,DC=local' -WhatIf
+    .\New-LabUser.ps1 -CsvPath .\samples\new-hires.csv -TargetOU 'OU=Helpdesk,OU=Users,OU=TOR,OU=Sites,OU=Corp,DC=corp,DC=contoso,DC=local' -WhatIf
 
     Checks the CSV and the lab directory, writes a report, and does not create users.
 
 .EXAMPLE
-    .\New-LabUser.ps1 -CsvPath .\samples\new-hires.csv -TargetOU 'OU=Staff,DC=corp,DC=contoso,DC=local'
+    .\New-LabUser.ps1 -CsvPath .\samples\new-hires.csv -TargetOU 'OU=Helpdesk,OU=Users,OU=TOR,OU=Sites,OU=Corp,DC=corp,DC=contoso,DC=local'
 
     Prompts for one temporary password and creates any accounts that are not already there.
 

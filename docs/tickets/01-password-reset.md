@@ -1,11 +1,8 @@
 # Ticket 01 - Password reset
 
-TEMPLATE. Fill this in after you practice the reset in the lab.
-Do not invent results. Leave `[fill in after you do this]` until you have done that step.
-
 Lab, not production. Fictional domain corp.contoso.local.
 
-Practice: pick one enabled user from samples/new-hires.csv, for example a.okonkwo. Run scripts/Reset-LabUserPassword.ps1 with -WhatIf first. Then run it for real. Type a temporary password when asked. Do not write that password here. Confirm the account must change the password at next logon. If the account is also locked, that is ticket 02, not this one.
+Standard user such as a.okonkwo. Script: scripts/Reset-LabUserPassword.ps1 with -WhatIf, then the real run, from the tier 2 help-desk account. The account must change the password at next logon. Do not type the password in this ticket. A lockout is ticket 02 and ticket 14.
 
 ## Summary
 

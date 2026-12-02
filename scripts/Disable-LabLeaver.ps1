@@ -16,7 +16,7 @@
 
 .PARAMETER DisabledOU
     Distinguished name of the OU that holds disabled accounts.
-    Example: OU=Disabled,DC=corp,DC=contoso,DC=local
+    Example: OU=Users,OU=Disabled,OU=TOR,OU=Sites,OU=Corp,DC=corp,DC=contoso,DC=local
 
 .PARAMETER RequestNote
     One line that says why this person is leaving, usually the ticket number.
@@ -27,12 +27,12 @@
     at the root of this repo.
 
 .EXAMPLE
-    .\Disable-LabLeaver.ps1 -Identity c.nguyen -DisabledOU 'OU=Disabled,DC=corp,DC=contoso,DC=local' -RequestNote 'Ticket 04 practice' -WhatIf
+    .\Disable-LabLeaver.ps1 -Identity c.nguyen -DisabledOU 'OU=Users,OU=Disabled,OU=TOR,OU=Sites,OU=Corp,DC=corp,DC=contoso,DC=local' -RequestNote 'Ticket 04' -WhatIf
 
     Lists the groups that would be removed and does not disable or move the account.
 
 .EXAMPLE
-    .\Disable-LabLeaver.ps1 -Identity c.nguyen -DisabledOU 'OU=Disabled,DC=corp,DC=contoso,DC=local' -RequestNote 'Ticket 04 practice'
+    .\Disable-LabLeaver.ps1 -Identity c.nguyen -DisabledOU 'OU=Users,OU=Disabled,OU=TOR,OU=Sites,OU=Corp,DC=corp,DC=contoso,DC=local' -RequestNote 'Ticket 04'
 
     Asks you to confirm, then disables the account, removes extra groups, and moves it.
 

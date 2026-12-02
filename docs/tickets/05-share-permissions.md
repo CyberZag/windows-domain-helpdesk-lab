@@ -1,11 +1,8 @@
-# Ticket 05 - Cannot reach the share
-
-TEMPLATE. Fill this in after you practice the share in the lab.
-Do not invent results. Leave `[fill in after you do this]` until you have done that step.
+# Ticket 05 - Share access
 
 Lab, not production. Fictional domain corp.contoso.local.
 
-Practice: build the Company share as described in docs/lab-setup.md. Sign in as a Helpdesk user and as a Finance user. For each one, try to open \\dc01\Company and try to create a file. Write what each account could do. Use the Effective Access tab for one allowed example and one denied example, and screenshot that tab only after you have opened it yourself.
+\\dc01\Company. Role-Helpdesk is in Res-Share-Company-Modify. Role-Finance and Role-Staff are in Res-Share-Company-Read. Effective Access for one user from each resource group. Do not put a password in the screenshot.
 
 ## Summary
 

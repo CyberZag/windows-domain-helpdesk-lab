@@ -1,7 +1,7 @@
 # Screenshots
 
-This folder is empty on purpose.
+Put screenshots from this lab here. Each file is one I captured, with the date visible in the shot.
 
-Screenshots belong here only after you take them yourself, on your own lab virtual machines, with the date visible in the shot. Do not add images from the internet, from another person, or from a guide. Do not add an image that shows a real password, a real home IP address, or a real company name.
+Do not add stock images, someone else's console, a password, a home IP address, or a real company tenant.
 
-Suggested file names are listed in [lab-setup.md](../lab-setup.md). Leave a name unused until that screen is one you captured.
+The file names I use are listed in [lab-setup.md](../lab-setup.md).

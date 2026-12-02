@@ -1,11 +1,8 @@
 # Ticket 09 - Duplicate IP address
 
-TEMPLATE. Fill this in after you practice an address conflict in the lab.
-Do not invent results. Leave `[fill in after you do this]` until you have done that step.
-
 Lab, not production. Fictional domain corp.contoso.local.
 
-Practice: give the client a static address that is the same as the domain controller (172.16.10.10 in the example plan). Write the message Windows showed. Put the client back on DHCP. Run ipconfig /all and write the address it received. Do not leave the client on the domain controller's address.
+Client set to the same address as dc01 (172.16.10.10 in the example plan). Record the message Windows showed. Put the client back on DHCP and record ipconfig /all. Do not leave the client on the domain controller address.
 
 ## Summary
 
