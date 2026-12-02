@@ -1,8 +1,8 @@
 Lab, not production. Fictional domain and users.
 
-This is my Active Directory lab for `corp.contoso.local`. Contoso here is a fictional company with a Toronto site (TOR) and an Ottawa site (OTT) in the directory. The machines are a Windows Server domain controller, `dc01`, and one Windows 11 client. I use the lab the way I have built lab domains before: OU design, delegated help desk, Group Policy, joiner / mover / leaver, and the hardening I want to be able to explain for a security engineering internship.
+This is my Active Directory lab for `corp.contoso.local`. Contoso here is a fictional company with a Toronto distribution warehouse and office (TOR) and an Ottawa site (OTT) in the directory. The machines are a Windows Server domain controller, `dc01`, and one Windows 11 client. I use the lab the way I have built lab domains before: OU design, delegated help desk, Group Policy, joiner / mover / leaver, and the hardening a production directory needs: tiering, delegated rights, and auditing.
 
-An AI coding assistant drafted the scripts and these write-ups. Screenshots and command output belong in the evidence blocks. I do not put passwords, home addresses, or results I did not capture into this repo.
+Evidence and lab-log sections contain captured output only.
 
 ## What is in the lab
 
@@ -127,7 +127,7 @@ GitHub Actions runs the same checks on `windows-latest`.
 
 ## Lab log
 
-When something breaks, I add a dated note. I do not invent these.
+When something breaks, I add a dated note.
 
 1. [date] [what broke] [how I fixed it]
 2. [date] [what broke] [how I fixed it]
@@ -144,3 +144,7 @@ Name and date of the hypervisor snapshots for `dc01` and the client:
 ```text
 [snapshot]
 ```
+
+## Authorship
+
+Documentation and script scaffolding were drafted with AI-assisted tooling and are validated in my lab.

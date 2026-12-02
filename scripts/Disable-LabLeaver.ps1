@@ -38,7 +38,6 @@
 
 .NOTES
     Lab, not production. Fictional domain corp.contoso.local.
-    An AI coding assistant drafted this script. Run it yourself on the lab domain.
     This does not delete the account. Deleting users is out of scope for this lab.
 
 .OUTPUTS

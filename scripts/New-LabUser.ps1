@@ -61,7 +61,6 @@
 
 .NOTES
     Lab, not production. Fictional domain corp.contoso.local.
-    An AI coding assistant drafted this script. Run it yourself on the lab domain.
     Requires the ActiveDirectory module. On the lab domain controller, AD DS installs it.
     Run -WhatIf before a real onboarding run.
 

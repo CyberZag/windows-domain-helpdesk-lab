@@ -30,7 +30,6 @@
 
 .NOTES
     Lab, not production. Fictional domain corp.contoso.local.
-    An AI coding assistant drafted this script. Run it on the lab domain controller.
 
 .OUTPUTS
     A summary, a CSV report, and a text log.

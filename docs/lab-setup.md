@@ -4,8 +4,6 @@ Lab, not production. Fictional domain `corp.contoso.local`. Fictional users only
 
 This is how the two virtual machines are built. The directory, Group Policy, lifecycle, and hardening are in the other docs. Evidence blocks are for screenshots and command output I capture myself, with the date visible. Files go under [docs/screenshots/](screenshots/README.md).
 
-An AI coding assistant drafted this procedure.
-
 ## What the platform is
 
 Two virtual machines on an isolated virtual network:
@@ -43,18 +41,20 @@ Optional, and not required: osTicket or GLPI. The markdown tickets in [docs/tick
 
 ## Example addresses
 
-Use this plan only on the isolated virtual switch. If your hypervisor already uses 172.16.10.0/24, pick another private range and write the one you used in your notes. These are not your home LAN addresses.
+Use this plan on the isolated virtual switch. These addresses match VLAN 20 in the warehouse network lab. They are not a home LAN.
 
-| Item | Example value |
+| Item | Value |
 | --- | --- |
-| Network | 172.16.10.0/24 |
+| Network | 10.20.20.0/24 |
 | Mask | 255.255.255.0 |
 | Domain controller name | dc01 |
-| Domain controller address | 172.16.10.10 |
-| DHCP scope | 172.16.10.100 through 172.16.10.200 |
-| DHCP exclusion | 172.16.10.10 (the domain controller is static, so the scope must not hand that address out) |
-| DNS handed to clients | 172.16.10.10 |
-| Default gateway | none. This network does not route to the house. |
+| Domain controller address | 10.20.20.10 |
+| DHCP scope | 10.20.20.100 through 10.20.20.200 |
+| DHCP exclusion | 10.20.20.10 (the domain controller is static, so the scope must not hand that address out) |
+| DNS handed to clients | 10.20.20.10 |
+| Default gateway | none on the isolated lab switch. In the warehouse network lab, clients reach this VLAN through DHCP relay. |
+
+In the warehouse network lab, dc01 sits on VLAN 20 (10.20.20.10) and clients receive addresses through DHCP relay; see https://github.com/CyberZag/warehouse-network-lab.
 
 A reservation is a DHCP lease pinned to a MAC address. The domain controller should not be a DHCP client. Give it the static address, and exclude that address from the scope. The project notes call that the reservation for the server. The client should get a normal dynamic lease. You can add a real reservation for the client's MAC later if you want it to keep one address. Do not also set that same address as a static address on the client.
 
@@ -92,12 +92,12 @@ Screenshot: `docs/screenshots/01-server-system.png`
 
 On dc01, set:
 
-- Address 172.16.10.10
+- Address 10.20.20.10
 - Mask 255.255.255.0
 - No default gateway
 - Preferred DNS 127.0.0.1 for the promotion
 
-After the domain is promoted, set preferred DNS to 172.16.10.10 and alternate DNS to 127.0.0.1.
+After the domain is promoted, set preferred DNS to 10.20.20.10 and alternate DNS to 127.0.0.1.
 
 ### Evidence
 
@@ -150,12 +150,12 @@ Install the DHCP Server role. Authorize it in the domain when the warning appear
 Create a scope:
 
 - Name: Lab clients
-- Start: 172.16.10.100
-- End: 172.16.10.200
+- Start: 10.20.20.100
+- End: 10.20.20.200
 - Mask: 255.255.255.0
-- Exclusion: 172.16.10.10
+- Exclusion: 10.20.20.10
 - Router option: leave empty
-- DNS option: 172.16.10.10
+- DNS option: 10.20.20.10
 - DNS domain name: corp.contoso.local
 
 Activate the scope. Restart the DHCP service if the scope does not look active.
@@ -172,7 +172,7 @@ The client lease is recorded in the evidence block on the join step.
 
 ## 5. Join the Windows 11 client
 
-On the client, set the adapter to obtain an address and DNS automatically. Run `ipconfig /all`. I expect a 172.16.10.x address, DHCP server 172.16.10.10, and DNS 172.16.10.10.
+On the client, set the adapter to obtain an address and DNS automatically. Run `ipconfig /all`. The lease comes from 10.20.20.100-200, the DHCP server is 10.20.20.10, and DNS is 10.20.20.10.
 
 ### Evidence
 

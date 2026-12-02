@@ -2,7 +2,7 @@
 
 Lab, not production. Fictional domain corp.contoso.local.
 
-Client set to the same address as dc01 (172.16.10.10 in the example plan). Record the message Windows showed. Put the client back on DHCP and record ipconfig /all. Do not leave the client on the domain controller address.
+Client set to the same address as dc01 (10.20.20.10). Record the message Windows showed. Put the client back on DHCP and record ipconfig /all. Do not leave the client on the domain controller address.
 
 ## Summary
 

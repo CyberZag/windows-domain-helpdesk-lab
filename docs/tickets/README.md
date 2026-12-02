@@ -13,7 +13,7 @@ Same headings on every ticket:
 - Verification
 - Time
 
-`[output]` is where I paste what I saw. I do not type a password in a ticket. I do not paste a screenshot I did not take.
+`[output]` is where the captured notes for that ticket go. Passwords stay out of the ticket.
 
 | File | Work |
 | --- | --- |

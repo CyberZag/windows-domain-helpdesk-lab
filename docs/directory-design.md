@@ -2,11 +2,11 @@
 
 Lab, not production. Fictional company, fictional domain, fictional users.
 
-Contoso in this lab is a single-forest, single-domain company with two sites in the directory: TOR (Toronto head office) and OTT (Ottawa branch). The machines in the lab are the domain controller `dc01` and one Windows 11 client on the TOR site. OTT exists in the directory so a second site has a place to land. It does not imply a second server is running.
+Contoso in this lab is a single-forest, single-domain company with two sites in the directory: TOR (Toronto distribution warehouse and office) and OTT (Ottawa branch). The machines in the lab are the domain controller `dc01` and one Windows 11 client on the TOR site. OTT exists in the directory so a second site has a place to land. It does not imply a second server is running.
+
+In production I would use a subdomain of a registered domain (for example ad.contoso.com); .local is kept here because the lab is isolated.
 
 NetBIOS name: `CORP`. DNS name: `corp.contoso.local`.
-
-An AI coding assistant drafted this write-up. The layout is the one I use for this lab.
 
 ## Diagram
 

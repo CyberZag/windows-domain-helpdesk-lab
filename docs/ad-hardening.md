@@ -2,9 +2,7 @@
 
 Lab, not production. Fictional domain `corp.contoso.local`.
 
-This is the security-engineering side of the same lab. The goal is a directory I can explain to a security engineering interview: who is allowed to touch identity, how passwords and tickets are constrained, what I would forward to a SIEM, and how the design pushes back on the three problems I get asked about. Kerberoasting, password spraying, and standing privilege.
-
-An AI coding assistant drafted this note. I did not put exploit steps in it. Detection is event IDs and what they mean. Evidence blocks are for output from this lab, not for a write-up of an attack I ran against someone else.
+This page covers the security design of the directory: who can change identity data, how passwords and Kerberos tickets are constrained, which events go to the SIEM, and how the design limits Kerberoasting, password spraying, and standing privilege.
 
 This lab does not include a SIEM product. The event IDs are the ones I would forward if a collector were added.
 

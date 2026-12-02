@@ -2,7 +2,7 @@
 
 Lab, not production. Fictional domain corp.contoso.local.
 
-Client DNS pointed at an address in the lab subnet that is not dc01 (172.16.10.250 in the example plan). nslookup dc01.corp.contoso.local. Then DNS set back to the domain controller. Paste both lookups. Use the subnet this lab actually uses if it is not 172.16.10.0/24.
+Client DNS pointed at an address in the lab subnet that is not dc01 (10.20.20.250). nslookup dc01.corp.contoso.local. Then DNS set back to the domain controller, 10.20.20.10.
 
 ## Summary
 

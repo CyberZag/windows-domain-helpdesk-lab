@@ -4,8 +4,6 @@ Lab, not production. Fictional domain `corp.contoso.local`. Fictional users only
 
 This is the joiner, mover, and leaver path I use in the lab, plus the password and lockout work a help desk does on the same accounts. No password is written in this file. Evidence blocks are for output I capture myself.
 
-An AI coding assistant drafted the procedures. The scripts are the ones in `scripts/`.
-
 ## Joiner
 
 1. Ticket has the person's name, department, site, and manager. The person in the lab is fictional, from `samples/new-hires.csv` or a row I add in the same shape.

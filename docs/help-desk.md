@@ -2,7 +2,7 @@
 
 Lab, not production. Fictional domain `corp.contoso.local`.
 
-These are the faults I work in this lab. Each one has the checks I run and a place to paste what I actually saw. I do not fill the evidence block with a result I did not capture.
+These are the faults I work in this lab. Each one has the checks I run and an evidence block for the output.
 
 ## Cannot log on
 
@@ -107,7 +107,7 @@ gpresult /r
 Get-Printer
 ```
 
-The lab printer is `\\dc01\LabPrinter`, deployed by `Lab-Printer-TOR`. If the GPO applied and the share is absent, the printer share was not created. If the share exists and the GPO is denied, it is filtering. I write which of those I found. I do not write that the printer appeared if I did not see it.
+The lab printer is `\\dc01\LabPrinter`, deployed by `Lab-Printer-TOR`. If the GPO applied and the share is absent, the printer share was not created. If the share exists and the GPO is denied, it is filtering. The ticket records which of those it was.
 
 ### Evidence
 

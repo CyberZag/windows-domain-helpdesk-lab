@@ -4,7 +4,7 @@ Lab, not production. Fictional domain `corp.contoso.local`.
 
 Policy is linked to the smallest OU that should get it. Password policy for the domain stays on the domain root. A password GPO linked only to a department OU does not replace the domain password policy. Admin passwords use a fine-grained password policy, not a second domain policy.
 
-An AI coding assistant drafted this table. Settings below are the settings this lab is built with. Command output and screenshots go in the evidence blocks.
+Settings below are the settings this lab is built with. Command output and screenshots go in the evidence blocks.
 
 ## GPO table
 
